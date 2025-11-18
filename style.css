@@ -1,0 +1,124 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --green-500: hsl(158, 36%, 37%);
+  --green-700: hsl(158, 42%, 18%);
+
+  --black: hsl(212, 21%, 14%);
+  --grey: hsl(228, 12%, 48%);
+  --cream: hsl(30, 38%, 92%);
+  --white: hsl(0, 0%, 100%);
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  background-color: var(--cream);
+
+  /* kartu di tengah */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  display: flex;
+  max-width: 600px;
+  background-color: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.product-image,
+.product-info {
+  flex: 0 0 50%; /* grow:0, shrink:0, basis:50% */
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-info {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.category {
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--grey);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-family: "Fraunces", serif;
+  font-size: 28px;
+  color: var(--black);
+  line-height: 1.1;
+  margin-top: 12px;
+  margin-bottom: 16px;
+}
+
+.text {
+  color: var(--grey);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.price {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.cur-price {
+  font-family: "Fraunces", serif;
+  font-size: 28px;
+  color: var(--green-700);
+}
+
+.ori-price {
+  color: var(--grey);
+  text-decoration: line-through;
+  font-size: 13px;
+}
+
+button {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 0;
+  background-color: var(--green-500);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.4s ease;
+}
+
+button:hover {
+  background-color: var(--green-700);
+}
+
+@media (max-width: 640px) {
+  .container {
+    flex-direction: column;
+    max-width: 340px;
+  }
+  .product-info {
+    padding: 20px;
+  }
+}
